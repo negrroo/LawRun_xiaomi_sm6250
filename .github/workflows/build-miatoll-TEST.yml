@@ -37,7 +37,7 @@ jobs:
           import json, urllib.request
           d = json.load(urllib.request.urlopen("https://api.kde-look.org/ocs/v1/content/data/2046787?format=json"))["data"][0]
           for i in range(1, 80):
-              if d.get("downloadname%d" % i) == "LawRun-6250-miatoll-16.0.zip":
+              if d.get("downloadname%d" % i) == "LawRun-6250-miatoll-16.zip":
                   open("template_url.txt", "w").write(d["downloadlink%d" % i]); break
           PY
           curl -sL -o template.zip "$(cat template_url.txt)"
