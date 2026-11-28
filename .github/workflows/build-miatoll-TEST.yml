@@ -44,7 +44,7 @@ jobs:
           mkdir pkg && cd pkg && unzip -q ../template.zip
           cp ../out/arch/arm64/boot/Image.gz LawRun-Kernel/kernel/Old/Image.gz
           if [ -f ../out/arch/arm64/boot/dtbo.img ] && [ -d LawRun-Kernel/kernel ]; then find . -name 'dtbo.img' -exec cp ../out/arch/arm64/boot/dtbo.img {} \; ; fi
-          echo "v${VER} | TEST-Build upstream-4.14.336 | Universal | $(date +%Y-%m-%d)" > version
+          echo "v${VER} | TEST-Build upstream-4.14.336+tuning | Universal | $(date +%Y-%m-%d)" > version
           NAME=TEST-LawRun-6250-miatoll-${VER}.zip
           zip -qr9 ../$NAME . -x '.git*'
           cd ..
