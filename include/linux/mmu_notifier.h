@@ -261,11 +261,6 @@ static inline void mmu_notifier_clear_young_walk(struct mm_struct *mm,
 		__mmu_notifier_clear_young_walk(mm, walk);
 }
 
-static inline void mmu_notifier_clear_young_walk(struct mm_struct *mm,
-						 struct mmu_notifier_walk *walk)
-{
-}
-
 static inline int mmu_notifier_test_young(struct mm_struct *mm,
 					  unsigned long address)
 {
@@ -425,6 +420,12 @@ extern void mmu_notifier_call_srcu(struct rcu_head *rcu,
 extern void mmu_notifier_synchronize(void);
 
 #else /* CONFIG_MMU_NOTIFIER */
+
+static inline void mmu_notifier_clear_young_walk(struct mm_struct *mm,
+						 struct mmu_notifier_walk *walk)
+{
+}
+
 
 static inline int mm_has_notifiers(struct mm_struct *mm)
 {
