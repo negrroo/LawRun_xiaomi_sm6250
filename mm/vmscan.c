@@ -3331,16 +3331,14 @@ restart:
 		__walk_pmd_range(pud, start, vma, walk);
 }
 
-static int walk_pud_range(p4d_t *p4d, unsigned long start, unsigned long end,
+static int walk_pud_range(pud_t *pud, unsigned long start, unsigned long end,
 			  struct mm_walk *walk)
 {
 	int i;
-	pud_t *pud;
 	unsigned long addr;
 	unsigned long next;
 	struct mm_walk_args *args = walk->private;
 
-	pud = pud_offset(p4d, start & P4D_MASK);
 restart:
 	i = (start >> PUD_SHIFT) & (PTRS_PER_PUD - 1);
 	for (addr = start; addr != end; i++, addr = next) {
@@ -3379,7 +3377,7 @@ static void walk_mm(struct mm_walk_args *args, struct mm_struct *mm)
 		.mm = mm,
 		.private = args,
 		.test_walk = should_skip_vma,
-		.p4d_entry = walk_pud_range,
+		.pud_entry = walk_pud_range,
 	};
 
 	args->next_addr = FIRST_USER_ADDRESS;
